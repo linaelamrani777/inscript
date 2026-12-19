@@ -1,0 +1,42 @@
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><c:out value="${titre}" default="Inscript'ENSA"/></title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="brand" href="${pageContext.request.contextPath}/modules">Inscript'ENSA</a>
+        <nav class="nav">
+            <a href="${pageContext.request.contextPath}/modules">Catalogue</a>
+            <a href="${pageContext.request.contextPath}/recherche">Recherche</a>
+            <a href="${pageContext.request.contextPath}/etudiant/panier">
+                Panier (<c:out value="${empty sessionScope.panier ? 0 : sessionScope.panier.size()}"/>)
+            </a>
+            <c:choose>
+                <c:when test="${not empty sessionScope.etudiant}">
+                    <a href="${pageContext.request.contextPath}/etudiant/dossier">Mon dossier</a>
+                    <span class="user-badge">
+                        <c:out value="${sessionScope.etudiant.prenom} ${sessionScope.etudiant.nom}"/>
+                    </span>
+                    <a href="${pageContext.request.contextPath}/logout">Déconnexion</a>
+                </c:when>
+                <c:when test="${sessionScope.admin}">
+                    <a href="${pageContext.request.contextPath}/admin/inscrits">Administration</a>
+                    <a href="${pageContext.request.contextPath}/admin/modules/nouveau">+ Module</a>
+                    <a href="${pageContext.request.contextPath}/logout">Déconnexion</a>
+                </c:when>
+                <c:otherwise>
+                    <a href="${pageContext.request.contextPath}/login">Connexion</a>
+                </c:otherwise>
+            </c:choose>
+        </nav>
+    </div>
+</header>
+<main class="container">
+    <h1><c:out value="${titre}"/></h1>
